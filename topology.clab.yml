@@ -1,0 +1,37 @@
+name: isro-aiops
+
+topology:
+  nodes:
+
+    branch1:
+      kind: linux
+      image: frrouting/frr:latest
+      binds:
+        - configs/branch1/daemons:/etc/frr/daemons
+        - configs/branch1/frr.conf:/etc/frr/frr.conf
+
+    branch2:
+      kind: linux
+      image: frrouting/frr:latest
+      binds:
+        - configs/branch2/daemons:/etc/frr/daemons
+        - configs/branch2/frr.conf:/etc/frr/frr.conf
+
+    hub:
+      kind: linux
+      image: frrouting/frr:latest
+      binds:
+        - configs/hub/daemons:/etc/frr/daemons
+        - configs/hub/frr.conf:/etc/frr/frr.conf
+
+    dc:
+      kind: linux
+      image: frrouting/frr:latest
+      binds:
+        - configs/dc/daemons:/etc/frr/daemons
+        - configs/dc/frr.conf:/etc/frr/frr.conf
+
+  links:
+    - endpoints: ["branch1:eth1", "hub:eth1"]
+    - endpoints: ["branch2:eth1", "hub:eth2"]
+    - endpoints: ["hub:eth3", "dc:eth1"]

@@ -1,0 +1,12 @@
+# Containerlab runtime files
+clab-isro-aiops/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
